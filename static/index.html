@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Multi-Agent Research Workflow</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">LANGGRAPH · MULTI-AGENT WORKFLOW</p>
+        <h1>Research, challenged<br>and refined.</h1>
+        <p class="subtitle">Four specialist agents collaborate to turn a question into a considered, cited answer.</p>
+      </header>
+
+      <form id="workflow-form" class="prompt-card">
+        <label for="query">What would you like the agents to work on?</label>
+        <textarea id="query" name="query" rows="3" minlength="3" maxlength="4000" required placeholder="e.g. Compare the evidence for heat pumps versus gas boilers in cold climates."></textarea>
+        <div class="form-footer">
+          <span id="status" role="status">Ready when you are</span>
+          <button id="submit" type="submit"><span>Start workflow</span><span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+
+      <section id="workspace" class="workspace" hidden>
+        <div class="workflow-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">WORKFLOW</p><h2>Agent activity</h2></div>
+            <span id="cycle-count" class="cycle-count">0 revisions</span>
+          </div>
+          <ol id="timeline" class="timeline" aria-live="polite"></ol>
+        </div>
+        <div class="results-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">SHARED WORKSPACE</p><h2>Agent contributions</h2></div>
+          </div>
+          <div id="agent-outputs" class="agent-outputs"></div>
+          <article id="final-card" class="final-card" hidden>
+            <p class="eyebrow">FINAL RESPONSE</p>
+            <div id="final-response" class="markdown"></div>
+            <div id="references" class="references"></div>
+          </article>
+        </div>
+      </section>
+      <footer>Research results may be incomplete. Always verify important claims against primary sources.</footer>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
